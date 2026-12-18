@@ -1,4 +1,55 @@
----
-layout: home
-# Index page
----
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!--app-head-->
+    <title>Blog de Xandekk</title>
+    <meta name="description" content="Meu diário de programação — devlogs, Godot Engine, TypeBubbleX, bancos de dados, arquitetura e automação por Alexandre dos Santos Alves." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Blog de Xandekk" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Blog de Xandekk" />
+    <meta property="og:description" content="Meu diário de programação — devlogs, Godot Engine, TypeBubbleX, bancos de dados, arquitetura e automação por Alexandre dos Santos Alves." />
+    <meta property="og:url" content="https://xandekk.com/" />
+    <meta property="og:image" content="https://xandekk.com/assets/img/favicons/web-app-manifest-512x512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Blog de Xandekk" />
+    <meta name="twitter:description" content="Meu diário de programação — devlogs, Godot Engine, TypeBubbleX, bancos de dados, arquitetura e automação por Alexandre dos Santos Alves." />
+    <meta name="twitter:image" content="https://xandekk.com/assets/img/favicons/web-app-manifest-512x512.png" />
+    <link rel="canonical" href="https://xandekk.com/" />
+    <link rel="alternate" type="application/atom+xml" title="Blog de Xandekk" href="/feed.xml" />
+
+    <link rel="icon" type="image/png" href="/assets/img/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/img/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="/assets/img/favicons/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700;900&display=swap"
+    />
+
+    <script>
+      (function () {
+        try {
+          var mode = sessionStorage.getItem('mode') || localStorage.getItem('mode');
+          if (mode === 'dark' || mode === 'light') {
+            document.documentElement.setAttribute('data-mode', mode);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
