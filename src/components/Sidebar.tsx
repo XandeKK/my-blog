@@ -60,12 +60,13 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
               boxShadow: '0 0 0 2px var(--avatar-border-color)'
             }}
           >
-            <img
-              src={withBase(SITE_CONFIG.avatar)}
-              width={112}
-              height={112}
-              alt={SITE_CONFIG.title}
-              className="w-full h-full object-cover"
+            <span
+              role="img"
+              aria-label={SITE_CONFIG.title}
+              className="block w-full h-full bg-cover bg-center"
+              style={{
+                backgroundImage: `url("${withBase(SITE_CONFIG.avatar)}")`
+              }}
             />
           </Link>
 

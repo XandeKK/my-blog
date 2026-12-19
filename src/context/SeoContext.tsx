@@ -67,6 +67,8 @@ export function usePageSeo(meta: SeoMeta) {
     upsertMeta('property', 'og:url', meta.canonical);
     if (meta.ogImage) {
       upsertMeta('property', 'og:image', meta.ogImage);
+      upsertMeta('property', 'og:image:secure_url', meta.ogImage);
+      upsertMeta('name', 'image', meta.ogImage);
       if (meta.ogImageAlt) {
         upsertMeta('property', 'og:image:alt', meta.ogImageAlt);
       } else {
@@ -74,6 +76,8 @@ export function usePageSeo(meta: SeoMeta) {
       }
     } else {
       document.head.querySelector('meta[property="og:image"]')?.remove();
+      document.head.querySelector('meta[property="og:image:secure_url"]')?.remove();
+      document.head.querySelector('meta[name="image"]')?.remove();
       document.head.querySelector('meta[property="og:image:alt"]')?.remove();
     }
 

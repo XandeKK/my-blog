@@ -206,7 +206,10 @@ export function renderSeoHeadTags(meta: SeoMeta): string {
     `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
     `<meta property="og:url" content="${escapeAttr(meta.canonical)}" />`,
     ...(meta.ogImage
-      ? [`<meta property="og:image" content="${escapeAttr(meta.ogImage)}" />`]
+      ? [
+          `<meta name="image" property="og:image" content="${escapeAttr(meta.ogImage)}" />`,
+          `<meta property="og:image:secure_url" content="${escapeAttr(meta.ogImage)}" />`
+        ]
       : []),
     ...(meta.ogImage && meta.ogImageAlt
       ? [`<meta property="og:image:alt" content="${escapeAttr(meta.ogImageAlt)}" />`]
