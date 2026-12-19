@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
   ogLocale: 'pt_BR',
   timezone: 'America/Maceio',
   url: 'https://xandekk.com',
-  avatar: '/assets/img/favicons/web-app-manifest-512x512.png',
+  avatar: '/assets/aistudio/Gemini_Generated_Image_27c9845dbef4b440_6032a587.jpeg',
   paginate: 10,
   toc: true,
   author: {
