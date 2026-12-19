@@ -3,6 +3,8 @@ title: "Automatizando o SAP: de Python para Rust + Tauri"
 date: 2026-12-18
 categories: [Automação]
 tags: [devlogs, python, rust, tauri, sap, windows, automacao, sqlite]
+image:
+  path: /assets/aistudio/Screenshot_20261219_052213_a48f9723.png
 ---
 
 ## Introdução e Contexto
@@ -11,7 +13,7 @@ Lá no post [O Retorno](/posts/o-retorno/), eu cheguei a comentar que tinha vira
 
 Era para eu ter escrito esse post faz um tempo, mas confesso que não estava com muita vontade. Agora que saí do **Maratá**, decidi finalmente colocar tudo no papel para não esquecer o que construí por lá, desde os primeiros scripts em **Python** até a reescrita em **Rust + Tauri v2** e a tentativa paralela com **Windows UI Automation (`sap-uia-diagnostic`)**.
 
-Só um aviso rápido antes de começar: **não vou mostrar prints nem o visual da aplicação aqui**. É pura questão de segurança e precaução. Mesmo sabendo que não tem nada ali que comprometa a empresa, prefiro não arriscar, ainda que eu não trabalhe mais lá.
+Só um aviso rápido antes de começar: vou mostrar apenas um print da tela principal da versão em Rust + Tauri (com os códigos internos censurados), sem expor dados ou telas reais do SAP. É pura questão de segurança e precaução — mesmo sabendo que não tem nada ali que comprometa a empresa, prefiro não arriscar, ainda que eu não trabalhe mais lá.
 
 Certo, neste post quero documentar essa trajetória inteira sem filtro: como fiz a primeira versão em Python, o que mudou na migração para Rust + Tauri, a saga com o `sap-uia-diagnostic` (e por que ela não deu certo do jeito que eu queria) e os problemas reais que apareceram no uso diário. Então, vamos lá!
 

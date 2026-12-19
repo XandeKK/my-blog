@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -10,6 +12,9 @@ function normalizeBase(raw?: string): string {
 
 export default defineConfig(({ mode }) => {
   const base = normalizeBase(process.env.VITE_BASE_PATH || '/');
+  const buildId = process.env.BUILD_ID || new Date().toISOString();
+  let isSsrBuild = false;
+  let resolvedOutDir = 'dist';
 
   return {
     base,
@@ -17,10 +22,32 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       {
+        name: 'emit-build-version',
+        configResolved(config) {
+          isSsrBuild = Boolean(config.build.ssr);
+          resolvedOutDir = path.resolve(config.root, config.build.outDir);
+        },
+        closeBundle() {
+          if (isSsrBuild) return;
+          fs.mkdirSync(resolvedOutDir, { recursive: true });
+          fs.writeFileSync(
+            path.join(resolvedOutDir, 'version.json'),
+            JSON.stringify({ version: buildId }),
+            'utf8'
+          );
+        }
+      },
+      {
         name: 'dev-seo-endpoints',
         configureServer(server) {
           server.middlewares.use(async (req, res, next) => {
             const url = (req.url || '').split('?')[0];
+            if (url === '/version.json') {
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Cache-Control', 'no-store');
+              res.end(JSON.stringify({ version: buildId }));
+              return;
+            }
             if (url !== '/sitemap.xml' && url !== '/feed.xml' && url !== '/robots.txt') {
               return next();
             }
@@ -51,7 +78,8 @@ export default defineConfig(({ mode }) => {
       }
     ],
     define: {
-      __BUILD_MODE__: JSON.stringify(mode)
+      __BUILD_MODE__: JSON.stringify(mode),
+      __BUILD_ID__: JSON.stringify(buildId)
     },
     server: {
       host: '0.0.0.0',

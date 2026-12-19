@@ -1,4 +1,5 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { UpdateNotifier } from './components/UpdateNotifier';
 import { ThemeProvider } from './context/ThemeContext';
 import { AboutPage } from './pages/AboutPage';
 import { ArchivesPage } from './pages/ArchivesPage';
@@ -51,6 +52,7 @@ export function App() {
         <Route path="/about/" element={<AboutPage />} />
         <Route path="*" element={<FallbackRoute />} />
       </Routes>
+      <UpdateNotifier />
     </ThemeProvider>
   );
 }
