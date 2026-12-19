@@ -48,7 +48,7 @@ export function buildPostSeo(post: BlogPost): SeoMeta {
   const canonical = toAbsoluteUrl(post.url);
   const ogImage = post.image?.path
     ? toAbsoluteUrl(post.image.path)
-    : DEFAULT_OG_IMAGE;
+    : undefined;
   const description = post.description || post.summary;
 
   return {
@@ -57,7 +57,7 @@ export function buildPostSeo(post: BlogPost): SeoMeta {
     canonical,
     ogType: 'article',
     ogImage,
-    ogImageAlt: post.image?.alt || post.title,
+    ogImageAlt: ogImage ? post.image?.alt || post.title : undefined,
     publishedTime: `${post.date}T00:00:00-03:00`,
     modifiedTime: `${post.lastModifiedAt || post.date}T00:00:00-03:00`,
     author: post.author,
@@ -205,11 +205,18 @@ export function renderSeoHeadTags(meta: SeoMeta): string {
     `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
     `<meta property="og:url" content="${escapeAttr(meta.canonical)}" />`,
-    `<meta property="og:image" content="${escapeAttr(meta.ogImage)}" />`,
-    `<meta name="twitter:card" content="${meta.ogType === 'article' ? 'summary_large_image' : 'summary'}" />`,
+    ...(meta.ogImage
+      ? [`<meta property="og:image" content="${escapeAttr(meta.ogImage)}" />`]
+      : []),
+    ...(meta.ogImage && meta.ogImageAlt
+      ? [`<meta property="og:image:alt" content="${escapeAttr(meta.ogImageAlt)}" />`]
+      : []),
+    `<meta name="twitter:card" content="${meta.ogImage && meta.ogType === 'article' ? 'summary_large_image' : 'summary'}" />`,
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
-    `<meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />`
+    ...(meta.ogImage
+      ? [`<meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />`]
+      : [])
   ];
 
   if (meta.noindex) {

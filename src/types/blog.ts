@@ -64,7 +64,7 @@ export interface SeoMeta {
   description: string;
   canonical: string;
   ogType: 'website' | 'article';
-  ogImage: string;
+  ogImage?: string;
   ogImageAlt?: string;
   publishedTime?: string;
   modifiedTime?: string;

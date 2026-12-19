@@ -65,16 +65,30 @@ export function usePageSeo(meta: SeoMeta) {
     upsertMeta('property', 'og:title', meta.title);
     upsertMeta('property', 'og:description', meta.description);
     upsertMeta('property', 'og:url', meta.canonical);
-    upsertMeta('property', 'og:image', meta.ogImage);
+    if (meta.ogImage) {
+      upsertMeta('property', 'og:image', meta.ogImage);
+      if (meta.ogImageAlt) {
+        upsertMeta('property', 'og:image:alt', meta.ogImageAlt);
+      } else {
+        document.head.querySelector('meta[property="og:image:alt"]')?.remove();
+      }
+    } else {
+      document.head.querySelector('meta[property="og:image"]')?.remove();
+      document.head.querySelector('meta[property="og:image:alt"]')?.remove();
+    }
 
     upsertMeta(
       'name',
       'twitter:card',
-      meta.ogType === 'article' ? 'summary_large_image' : 'summary'
+      meta.ogImage && meta.ogType === 'article' ? 'summary_large_image' : 'summary'
     );
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
-    upsertMeta('name', 'twitter:image', meta.ogImage);
+    if (meta.ogImage) {
+      upsertMeta('name', 'twitter:image', meta.ogImage);
+    } else {
+      document.head.querySelector('meta[name="twitter:image"]')?.remove();
+    }
 
     if (meta.noindex) {
       upsertMeta('name', 'robots', 'noindex, follow');
