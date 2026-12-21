@@ -178,11 +178,22 @@ function preprocessMarkdown(markdown: string): string {
 
   // Clean Markdown YouTube directive: ::youtube[VIDEO_ID]
   content = content.replace(
-    /^::youtube\[([a-zA-Z0-9_-]+)\]\s*$/gm,
+    /^::youtube\[([a-zA-Z0-9_-]+)\][ \t]*$/gm,
     (_, id: string) =>
       `<div class="embed-video-wrapper"><iframe loading="lazy" src="https://www.youtube.com/embed/${escapeHtml(
         id
       )}" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+  );
+
+  // Clean Markdown local video directive: ::video[/assets/...]
+  content = content.replace(
+    /^::video\[([^\]]+)\][ \t]*$/gm,
+    (_, rawSrc: string) => {
+      const src = withBase(rawSrc.trim());
+      return `<div class="embed-video-wrapper embed-video-local"><video controls playsinline preload="metadata" src="${escapeHtml(
+        src
+      )}"></video></div>`;
+    }
   );
 
   // Support optional image attribute lists such as ![alt](/assets/img/...){: width="500" }

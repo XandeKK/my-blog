@@ -41,14 +41,14 @@ function verifyContentIntegrity(posts, validRoutes) {
       }
     }
 
-    // Verify all inline images exist in dist
-    const imgMatches = post.html.matchAll(/<img[^>]+src="([^"]+)"/g);
-    for (const match of imgMatches) {
+    // Verify all inline images and videos exist in dist
+    const mediaMatches = post.html.matchAll(/<(?:img|video|source)[^>]+src="([^"]+)"/g);
+    for (const match of mediaMatches) {
       const src = match[1];
       if (src.startsWith('/assets/')) {
-        const imgDisk = path.join(DIST_DIR, src.replace(/^\//, ''));
-        if (!fs.existsSync(imgDisk)) {
-          errors.push(`Missing article image in ${post.slug}: ${src}`);
+        const mediaDisk = path.join(DIST_DIR, src.replace(/^\//, ''));
+        if (!fs.existsSync(mediaDisk)) {
+          errors.push(`Missing article media in ${post.slug}: ${src}`);
         }
       }
     }
